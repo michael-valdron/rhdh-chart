@@ -243,7 +243,7 @@ When OKP is **not** active, LCORE uses default arguments with no command overrid
 ## OKP Configuration
 
 The chart uses the Lightspeed Core image from the OKP readiness proof of concept
-(`quay.io/mvaldron/lightspeed-stack:okp-readiness-20261208-0029-720b4495`).
+(`quay.io/mvaldron/lightspeed-stack:okp-readiness-20261210-2241-d8685a80`).
 Its startup and liveness probes call `/liveness`; its readiness probe calls
 `/readiness`. A missing optional OKP collection leaves Lightspeed Core ready
 with a degraded response, while unavailable inference keeps it unready. The

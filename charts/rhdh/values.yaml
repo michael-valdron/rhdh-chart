@@ -605,7 +605,7 @@ intelligentAssistant:
     image:
       registry: "quay.io"
       repository: "mvaldron/lightspeed-stack"
-      tag: "okp-readiness-20261208-0029-720b4495"
+      tag: "okp-readiness-20261210-2241-d8685a80"
       digest: ""
     imagePullPolicy: "IfNotPresent"
     # -- Override the container's default command. Leave empty to use the image entrypoint.
