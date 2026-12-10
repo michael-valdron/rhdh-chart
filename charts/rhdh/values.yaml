@@ -604,8 +604,8 @@ intelligentAssistant:
   core:
     image:
       registry: "quay.io"
-      repository: "lightspeed-core/lightspeed-stack"
-      tag: "0.7.4"
+      repository: "mvaldron/lightspeed-stack"
+      tag: "okp-readiness-20261208-0029-720b4495"
       digest: ""
     imagePullPolicy: "IfNotPresent"
     # -- Override the container's default command. Leave empty to use the image entrypoint.
@@ -616,6 +616,30 @@ intelligentAssistant:
     extraArgs: []
     extraEnv: []
     extraVolumeMounts: []
+    # -- Allow Lightspeed Core to start before checking its dependencies.
+    startupProbe:
+      httpGet:
+        path: /liveness
+        port: http-lightspeed
+      periodSeconds: 10
+      timeoutSeconds: 4
+      failureThreshold: 30
+    # -- Checks inference readiness; optional OKP failures return a degraded HTTP 200.
+    readinessProbe:
+      httpGet:
+        path: /readiness
+        port: http-lightspeed
+      periodSeconds: 10
+      timeoutSeconds: 4
+      failureThreshold: 3
+    # -- Checks that the Lightspeed Core process is responding.
+    livenessProbe:
+      httpGet:
+        path: /liveness
+        port: http-lightspeed
+      periodSeconds: 20
+      timeoutSeconds: 4
+      failureThreshold: 3
     resources:
       requests:
         cpu: 100m
@@ -678,7 +702,7 @@ intelligentAssistant:
     tolerations: []
     # -- Pod scheduling: topology spread constraints for the OKP pod.
     topologySpreadConstraints: []
-    # -- Readiness probe configuration for the OKP container.
+    # -- Readiness probe timing for the OKP Solr collection check.
     readinessProbe:
       initialDelaySeconds: 10
       periodSeconds: 10

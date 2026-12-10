@@ -1071,7 +1071,7 @@
                             "additionalProperties": false,
                             "properties": {
                                 "registry": { "type": "string", "default": "quay.io" },
-                                "repository": { "type": "string", "default": "lightspeed-core/lightspeed-stack" },
+                                "repository": { "type": "string", "default": "mvaldron/lightspeed-stack" },
                                 "tag": { "type": "string" },
                                 "digest": { "type": "string", "default": "" }
                             }
@@ -1082,6 +1082,21 @@
                         "extraArgs": { "title": "Extra arguments appended after the default arguments. Ignored when argsOverride is set.", "type": "array", "items": { "type": "string" }, "default": [] },
                         "extraEnv": { "title": "Additional environment variables.", "type": "array", "items": { "type": "object" }, "default": [] },
                         "extraVolumeMounts": { "title": "Additional volume mounts.", "type": "array", "items": { "type": "object" }, "default": [] },
+                        "startupProbe": {
+                            "title": "Startup probe for the Lightspeed Core sidecar.",
+                            "type": "object",
+                            "default": {}
+                        },
+                        "readinessProbe": {
+                            "title": "Readiness probe for the Lightspeed Core sidecar.",
+                            "type": "object",
+                            "default": {}
+                        },
+                        "livenessProbe": {
+                            "title": "Liveness probe for the Lightspeed Core sidecar.",
+                            "type": "object",
+                            "default": {}
+                        },
                         "resources": {
                             "title": "Resource requests and limits.",
                             "$ref": "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.33.4/_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements",

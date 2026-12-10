@@ -417,12 +417,32 @@ spec:
         - name: http-lightspeed
           containerPort: 8080
           protocol: TCP
+      {{- with $intelligentAssistant.core.startupProbe }}
+      startupProbe:
+        {{- include "common.tplvalues.render" (dict "value" . "context" $) | nindent 8 }}
+      {{- end }}
+      {{- with $intelligentAssistant.core.readinessProbe }}
+      readinessProbe:
+        {{- include "common.tplvalues.render" (dict "value" . "context" $) | nindent 8 }}
+      {{- end }}
+      {{- with $intelligentAssistant.core.livenessProbe }}
+      livenessProbe:
+        {{- include "common.tplvalues.render" (dict "value" . "context" $) | nindent 8 }}
+      {{- end }}
       {{- if $intelligentAssistant.existingSecret }}
       envFrom:
         - secretRef:
             name: {{ $intelligentAssistant.existingSecret }}
       {{- end }}
       env:
+        {{- $serviceHostProvided := false }}
+        {{- range $intelligentAssistant.core.extraEnv }}
+          {{- if eq (get . "name") "SERVICE_HOST" }}{{ $serviceHostProvided = true }}{{- end }}
+        {{- end }}
+        {{- if not $serviceHostProvided }}
+        - name: SERVICE_HOST
+          value: "0.0.0.0"
+        {{- end }}
         {{- if include "rhdh.intelligentAssistant.okp.active" $ }}
         - name: OKP_SERVICE_URL
           value: {{ include "rhdh.intelligentAssistant.okp.serviceUrl" $ | quote }}

@@ -73,7 +73,7 @@ spec:
         {{- end }}
         readinessProbe:
           httpGet:
-            path: /
+            path: "/solr/portal-rag/select?q=*:*&rows=0"
             port: httpd
           initialDelaySeconds: {{ $ia.okp.readinessProbe.initialDelaySeconds }}
           periodSeconds: {{ $ia.okp.readinessProbe.periodSeconds }}

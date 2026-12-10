@@ -1080,7 +1080,7 @@
                                     "type": "string"
                                 },
                                 "repository": {
-                                    "default": "lightspeed-core/lightspeed-stack",
+                                    "default": "mvaldron/lightspeed-stack",
                                     "type": "string"
                                 },
                                 "tag": {
@@ -1098,6 +1098,32 @@
                                 "Never"
                             ],
                             "type": "string"
+                        },
+                        "livenessProbe": {
+                            "default": {
+                                "failureThreshold": 3,
+                                "httpGet": {
+                                    "path": "/liveness",
+                                    "port": "http-lightspeed"
+                                },
+                                "periodSeconds": 20,
+                                "timeoutSeconds": 4
+                            },
+                            "title": "Liveness probe for the Lightspeed Core sidecar.",
+                            "type": "object"
+                        },
+                        "readinessProbe": {
+                            "default": {
+                                "failureThreshold": 3,
+                                "httpGet": {
+                                    "path": "/readiness",
+                                    "port": "http-lightspeed"
+                                },
+                                "periodSeconds": 10,
+                                "timeoutSeconds": 4
+                            },
+                            "title": "Readiness probe for the Lightspeed Core sidecar.",
+                            "type": "object"
                         },
                         "resources": {
                             "description": "ResourceRequirements describes the compute resource requirements.",
@@ -1307,6 +1333,19 @@
                                 }
                             },
                             "type": "object"
+                        },
+                        "startupProbe": {
+                            "default": {
+                                "failureThreshold": 30,
+                                "httpGet": {
+                                    "path": "/liveness",
+                                    "port": "http-lightspeed"
+                                },
+                                "periodSeconds": 10,
+                                "timeoutSeconds": 4
+                            },
+                            "title": "Startup probe for the Lightspeed Core sidecar.",
+                            "type": "object"
                         }
                     },
                     "title": "Lightspeed Core sidecar container.",
@@ -1335,7 +1374,7 @@
                             "type": "string"
                         },
                         "enabled": {
-                            "default": false,
+                            "default": true,
                             "title": "Enable OKP-backed RHDH documentation retrieval. The large OKP image can significantly increase initial installation time.",
                             "type": "boolean"
                         },
@@ -1754,7 +1793,7 @@
                             "type": "array"
                         }
                     },
-                    "title": "OKP (Offline Knowledge Portal) configuration. Deploys an OKP instance for RHDH documentation retrieval when explicitly enabled.",
+                    "title": "OKP (Offline Knowledge Portal) configuration. Deploys an OKP instance for RHDH documentation retrieval by default.",
                     "type": "object"
                 },
                 "plugins": {
